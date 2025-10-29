@@ -1,68 +1,28 @@
 import { StyleSheet } from "react-native";
 
 export const font = StyleSheet.create({
-  sans: {
-    fontFamily: "System",
-  },
-  serif: {
-    fontFamily: "Times New Roman",
-  },
-  mono: {
-    fontFamily: "Courier New",
-  },
-  thin: {
-    fontWeight: "100",
-  },
-  extralight: {
-    fontWeight: "200",
-  },
-  light: {
-    fontWeight: "300",
-  },
-  regular: {
-    fontWeight: "400",
-  },
-  medium: {
-    fontWeight: "500",
-  },
-  semibold: {
-    fontWeight: "600",
-  },
-  bold: {
-    fontWeight: "700",
-  },
-  extrabold: {
-    fontWeight: "800",
-  },
-  black: {
-    fontWeight: "900",
-  },
+  sans: { fontFamily: "System" },
+  serif: { fontFamily: "Times New Roman" },
+  mono: { fontFamily: "Courier New" },
+  thin: { fontWeight: "100" },
+  extralight: { fontWeight: "200" },
+  light: { fontWeight: "300" },
+  regular: { fontWeight: "400" },
+  medium: { fontWeight: "500" },
+  semibold: { fontWeight: "600" },
+  bold: { fontWeight: "700" },
+  extrabold: { fontWeight: "800" },
+  black: { fontWeight: "900" },
 
-  leading_none: {
-    lineHeight: 1,
-  },
-  leading_tight: {
-    lineHeight: 1.25,
-  },
-  leading_snug: {
-    lineHeight: 1.375,
-  },
-  leading_normal: {
-    lineHeight: 1.5,
-  },
-  leading_relaxed: {
-    lineHeight: 1.625,
-  },
-  leading_loose: {
-    lineHeight: 2,
-  },
+  leading_none: { lineHeight: 1 },
+  leading_tight: { lineHeight: 1.25 },
+  leading_snug: { lineHeight: 1.375 },
+  leading_normal: { lineHeight: 1.5 },
+  leading_relaxed: { lineHeight: 1.625 },
+  leading_loose: { lineHeight: 2 },
 
-  italic: {
-    fontStyle: "italic",
-  },
-  non_italic: {
-    fontStyle: "normal",
-  },
+  italic: { fontStyle: "italic" },
+  non_italic: { fontStyle: "normal" },
 });
 
 export const text = StyleSheet.create({
