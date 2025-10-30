@@ -1,255 +1,101 @@
 import { StyleSheet } from "react-native";
 
 export const p = StyleSheet.create({
-  1: {
-    padding: 6,
-  },
-  2: {
-    padding: 8,
-  },
-  3: {
-    padding: 12,
-  },
-  4: {
-    padding: 16,
-  },
-  5: {
-    padding: 20,
-  },
-  6: {
-    padding: 24,
-  },
-  8: {
-    padding: 32,
-  },
-  10: {
-    padding: 40,
-  },
-  12: {
-    padding: 48,
-  },
-  16: {
-    padding: 64,
-  },
-  20: {
-    padding: 80,
-  },
+  1: { padding: 6 },
+  2: { padding: 8 },
+  3: { padding: 12 },
+  4: { padding: 16 },
+  5: { padding: 20 },
+  6: { padding: 24 },
+  8: { padding: 32 },
+  10: { padding: 40 },
+  12: { padding: 48 },
+  16: { padding: 64 },
+  20: { padding: 80 },
 });
 
 export const pt = StyleSheet.create({
-  1: {
-    paddingTop: 6,
-  },
-  2: {
-    paddingTop: 8,
-  },
-  3: {
-    paddingTop: 12,
-  },
-  4: {
-    paddingTop: 16,
-  },
-  5: {
-    paddingTop: 20,
-  },
-  6: {
-    paddingTop: 24,
-  },
-  8: {
-    paddingTop: 32,
-  },
-  10: {
-    paddingTop: 40,
-  },
-  12: {
-    paddingTop: 48,
-  },
-  16: {
-    paddingTop: 64,
-  },
-  20: {
-    paddingTop: 80,
-  },
+  1: { paddingTop: 6 },
+  2: { paddingTop: 8 },
+  3: { paddingTop: 12 },
+  4: { paddingTop: 16 },
+  5: { paddingTop: 20 },
+  6: { paddingTop: 24 },
+  8: { paddingTop: 32 },
+  10: { paddingTop: 40 },
+  12: { paddingTop: 48 },
+  16: { paddingTop: 64 },
+  20: { paddingTop: 80 },
 });
 
 export const pb = StyleSheet.create({
-  1: {
-    paddingBottom: 6,
-  },
-  2: {
-    paddingBottom: 8,
-  },
-  3: {
-    paddingBottom: 12,
-  },
-  4: {
-    paddingBottom: 16,
-  },
-  5: {
-    paddingBottom: 20,
-  },
-  6: {
-    paddingBottom: 24,
-  },
-  8: {
-    paddingBottom: 32,
-  },
-  10: {
-    paddingBottom: 40,
-  },
-  12: {
-    paddingBottom: 48,
-  },
-  16: {
-    paddingBottom: 64,
-  },
-  20: {
-    paddingBottom: 80,
-  },
+  1: { paddingBottom: 6 },
+  2: { paddingBottom: 8 },
+  3: { paddingBottom: 12 },
+  4: { paddingBottom: 16 },
+  5: { paddingBottom: 20 },
+  6: { paddingBottom: 24 },
+  8: { paddingBottom: 32 },
+  10: { paddingBottom: 40 },
+  12: { paddingBottom: 48 },
+  16: { paddingBottom: 64 },
+  20: { paddingBottom: 80 },
 });
 
 export const pl = StyleSheet.create({
-  1: {
-    paddingLeft: 6,
-  },
-  2: {
-    paddingLeft: 8,
-  },
-  3: {
-    paddingLeft: 12,
-  },
-  4: {
-    paddingLeft: 16,
-  },
-  5: {
-    paddingLeft: 20,
-  },
-  6: {
-    paddingLeft: 24,
-  },
-  8: {
-    paddingLeft: 32,
-  },
-  10: {
-    paddingLeft: 40,
-  },
-  12: {
-    paddingLeft: 48,
-  },
-  16: {
-    paddingLeft: 64,
-  },
-  20: {
-    paddingLeft: 80,
-  },
+  1: { paddingLeft: 6, },
+  2: { paddingLeft: 8, },
+  3: { paddingLeft: 12, },
+  4: { paddingLeft: 16, },
+  5: { paddingLeft: 20, },
+  6: { paddingLeft: 24, },
+  8: { paddingLeft: 32, },
+  10: { paddingLeft: 40, },
+  12: { paddingLeft: 48, },
+  16: { paddingLeft: 64, },
+  20: { paddingLeft: 80, },
 });
 
 export const pr = StyleSheet.create({
-  1: {
-    paddingRight: 6,
-  },
-  2: {
-    paddingRight: 8,
-  },
-  3: {
-    paddingRight: 12,
-  },
-  4: {
-    paddingRight: 16,
-  },
-  5: {
-    paddingRight: 20,
-  },
-  6: {
-    paddingRight: 24,
-  },
-  8: {
-    paddingRight: 32,
-  },
-  10: {
-    paddingRight: 40,
-  },
-  12: {
-    paddingRight: 48,
-  },
-  16: {
-    paddingRight: 64,
-  },
-  20: {
-    paddingRight: 80,
-  },
+  1: { paddingRight: 6, },
+  2: { paddingRight: 8, },
+  3: { paddingRight: 12, },
+  4: { paddingRight: 16, },
+  5: { paddingRight: 20, },
+  6: { paddingRight: 24, },
+  8: { paddingRight: 32, },
+  10: { paddingRight: 40, },
+  12: { paddingRight: 48, },
+  16: { paddingRight: 64, },
+  20: { paddingRight: 80, },
 });
 
 export const px = StyleSheet.create({
-  1: {
-    paddingHorizontal: 6,
-  },
-  2: {
-    paddingHorizontal: 8,
-  },
-  3: {
-    paddingHorizontal: 12,
-  },
-  4: {
-    paddingHorizontal: 16,
-  },
-  5: {
-    paddingHorizontal: 20,
-  },
-  6: {
-    paddingHorizontal: 24,
-  },
-  8: {
-    paddingHorizontal: 32,
-  },
-  10: {
-    paddingHorizontal: 40,
-  },
-  12: {
-    paddingHorizontal: 48,
-  },
-  16: {
-    paddingHorizontal: 64,
-  },
-  20: {
-    paddingHorizontal: 80,
-  },
+  1: { paddingHorizontal: 6, },
+  2: { paddingHorizontal: 8, },
+  3: { paddingHorizontal: 12, },
+  4: { paddingHorizontal: 16, },
+  5: { paddingHorizontal: 20, },
+  6: { paddingHorizontal: 24, },
+  8: { paddingHorizontal: 32, },
+  10: { paddingHorizontal: 40, },
+  12: { paddingHorizontal: 48, },
+  16: { paddingHorizontal: 64, },
+  20: { paddingHorizontal: 80, },
 });
 
 export const py = StyleSheet.create({
-  1: {
-    paddingVertical: 6,
-  },
-  2: {
-    paddingVertical: 8,
-  },
-  3: {
-    paddingVertical: 12,
-  },
-  4: {
-    paddingVertical: 16,
-  },
-  5: {
-    paddingVertical: 20,
-  },
-  6: {
-    paddingVertical: 24,
-  },
-  8: {
-    paddingVertical: 32,
-  },
-  10: {
-    paddingVertical: 40,
-  },
-  12: {
-    paddingVertical: 48,
-  },
-  16: {
-    paddingVertical: 64,
-  },
-  20: {
-    paddingVertical: 80,
-  },
+  1: { paddingVertical: 6, },
+  2: { paddingVertical: 8, },
+  3: { paddingVertical: 12, },
+  4: { paddingVertical: 16, },
+  5: { paddingVertical: 20, },
+  6: { paddingVertical: 24, },
+  8: { paddingVertical: 32, },
+  10: { paddingVertical: 40, },
+  12: { paddingVertical: 48, },
+  16: { paddingVertical: 64, },
+  20: { paddingVertical: 80, },
 });
 
 export const m = StyleSheet.create({
