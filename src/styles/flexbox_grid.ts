@@ -1,44 +1,18 @@
 import { StyleSheet } from "react-native";
 
-/**
- * Tailwind-like atomic flexbox helpers for React Native.
- *
- * Exports (short examples):
- * - `flex` -> { 0, 1, auto }
- * - `fd` -> flexDirection helpers: row, col, rowReverse, colReverse
- * - `wrap` -> flexWrap helpers: wrap, nowrap, wrapReverse
- * - `justify` -> justifyContent: start, center, end, between, around, evenly
- * - `items` -> alignItems: start, center, end, baseline, stretch
- * - `self` -> alignSelf: auto, start, center, end, stretch
- * - `grow` -> flexGrow: 0, 1
- * - `shrink` -> flexShrink: 0, 1
- *
- * Usage example:
- * import { fd, justify, items, flex } from "../styles/flexbox_grid";
- * <View style={[fd.row, justify.center, items.center, flex[1]]} />
- */
-
-// Basic flex values: similar to Tailwind's `flex-0`, `flex-1`, `flex-auto`
 export const flex = StyleSheet.create({
     0: { flex: 0 },
     1: { flex: 1 },
     auto: { flex: 1 },
-});
-
-// Flex direction helpers (camelCase: row, col, rowReverse, colReverse)
-export const fd = StyleSheet.create({
     row: { flexDirection: "row" },
     col: { flexDirection: "column" },
-    rowReverse: { flexDirection: "row-reverse" },
-    colReverse: { flexDirection: "column-reverse" },
-});
-
-// Flex wrap helpers
-export const wrap = StyleSheet.create({
+    row_reverse: { flexDirection: "row-reverse" },
+    col_reverse: { flexDirection: "column-reverse" },
     wrap: { flexWrap: "wrap" },
     nowrap: { flexWrap: "nowrap" },
-    wrapReverse: { flexWrap: "wrap-reverse" },
+    wrap_reverse: { flexWrap: "wrap-reverse" },
 });
+
 
 /**
  * flex-basis helpers — mirrors sizing scale used elsewhere in the project.
@@ -75,13 +49,7 @@ export const order = StyleSheet.create({
     3: { order: 3 },
 } as any);
 
-/**
- * gap helpers
- * Note: `gap` support varies across React Native versions and platforms. On platforms
- * that don't support `gap`, use the alternative pattern: give the container a
- * negative margin of half the gap and give each child padding of half the gap (or
- * use spacing utilities on children).
- */
+
 export const gap = StyleSheet.create({
     0: { gap: 0 },
     1: { gap: 6 },
@@ -193,8 +161,8 @@ export const autoFlow = StyleSheet.create({
     row: { gridAutoFlow: "row" },
     column: { gridAutoFlow: "column" },
     dense: { gridAutoFlow: "dense" },
-    rowDense: { gridAutoFlow: "row dense" },
-    columnDense: { gridAutoFlow: "column dense" },
+    row_dense: { gridAutoFlow: "row dense" },
+    column_dense: { gridAutoFlow: "column dense" },
 } as any);
 
 // place helpers: combines align/justify for grid content/ items
@@ -203,14 +171,12 @@ export const place = StyleSheet.create({
     center: { placeItems: "center" },
     end: { placeItems: "end" },
     stretch: { placeItems: "stretch" },
-    "start-start": { placeItems: "start start" },
-    "center-center": { placeItems: "center center" },
+    start_start: { placeItems: "start start" },
+    center_center: { placeItems: "center center" },
 } as any);
 
 export default {
     flex,
-    fd,
-    wrap,
     basis,
     order,
     gap,
