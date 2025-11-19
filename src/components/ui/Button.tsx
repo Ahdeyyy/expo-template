@@ -1,103 +1,151 @@
-import {
-  TouchableOpacity,
-  TouchableOpacityProps,
-  StyleSheet,
-} from "react-native";
-import { AppText as Text } from "./Text";
-import { useContext } from "react";
-import { ThemeContext } from "../../../src/theme";
-import { spacing } from "../../constants/tokens";
+import { Notification03Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react-native";
+import { Href, useRouter } from "expo-router";
+import { NavigationOptions } from "expo-router/build/global-state/routing";
+import { CustomPressableProps, PressableScale } from "pressto";
+import { Text } from "react-native";
+import { twMerge } from "tailwind-merge";
+import { tv } from "tailwind-variants";
+import { withUniwind } from "uniwind";
 
-export interface ButtonProps extends TouchableOpacityProps {
-  label?: string;
-  variant?:
-    | "default"
-    | "secondary"
-    | "ghost"
-    | "link"
-    | "destructive"
-    | "success"
-    | "warning"
-    | "accent"
-    | "outline";
-  size?: "sm" | "md" | "lg" | "xl";
+export type IconSvgObject = typeof Notification03Icon;
+
+const StyledHugeiconsIcon = withUniwind(HugeiconsIcon, {
+  color: {
+    fromClassName: "colorClassName",
+    styleProperty: "color",
+  },
+  size: {
+    fromClassName: "sizeClassName",
+    styleProperty: "width", // size applies to both width and height
+  },
+});
+
+const StyledPressableScale = withUniwind(PressableScale);
+
+export const buttonVariants = tv({
+  base: "rounded-lg px-4 py-2 flex flex-row items-center justify-center space-x-2",
+  variants: {
+    color: {
+      default: "bg-primary text-white",
+      secondary: "bg-gray-500 text-white",
+      danger: "bg-red-500 text-white",
+      ghost: "bg-background-muted/40 shadow-lg",
+      outline: "border border-primary",
+    },
+    size: {
+      sm: "h-8",
+      md: " h-10",
+      lg: "h-12",
+      icon: "size-8 p-2",
+    },
+  },
+  compoundVariants: [
+    {
+      color: "default",
+      size: "lg",
+      class: "bg-blue-600",
+    },
+  ],
+  defaultVariants: {
+    color: "default",
+    size: "md",
+  },
+});
+
+export const buttonTextVariants = tv({
+  base: "font-semibold",
+  variants: {
+    color: {
+      default: "text-white",
+      secondary: "text-white",
+      danger: "text-white",
+      ghost: "text-foreground",
+      outline: "text-blue-500",
+    },
+    size: {
+      sm: "text-sm",
+      md: "text-base",
+      lg: "text-lg",
+      icon: "text-base",
+    },
+  },
+  defaultVariants: {
+    color: "default",
+    size: "md",
+  },
+});
+
+export interface ButtonProps extends CustomPressableProps {
+  children?: React.ReactNode;
+  variant?: "default" | "secondary" | "ghost" | "outline" | "danger";
+  size?: "sm" | "md" | "lg" | "icon";
+  icon?: IconSvgObject;
+  iconLeft?: IconSvgObject;
+  iconRight?: IconSvgObject;
+  onPress?: () => void;
+  className?: string;
+  route?: { href: Href; options?: NavigationOptions };
 }
 
-export function useButtonVariants() {
-  const { themeColors } = useContext(ThemeContext);
-  return {
-    default: {
-      backgroundColor: themeColors.accent,
-      borderColor: themeColors.accent,
-    },
-    secondary: {
-      backgroundColor: themeColors.secondary,
-      borderColor: themeColors.secondary,
-    },
-    ghost: {
-      backgroundColor: "transparent",
-      borderColor: "transparent",
-    },
-    link: {
-      backgroundColor: "transparent",
-      borderColor: "transparent",
-      textDecorationLine: "underline",
-    },
-    destructive: {
-      backgroundColor: themeColors.destructive,
-      borderColor: themeColors.destructive,
-    },
-    success: {
-      backgroundColor: themeColors.success,
-      borderColor: themeColors.success,
-    },
-    warning: {
-      backgroundColor: themeColors.warning,
-      borderColor: themeColors.warning,
-    },
-    accent: {
-      backgroundColor: themeColors.accent,
-      borderColor: themeColors.accent,
-    },
-    outline: {
-      backgroundColor: "transparent",
-      borderColor: themeColors.text,
-      border: 1,
-    },
-  };
-}
-
-export function Button({ label, ...props }: ButtonProps) {
-  const { themeColors } = useContext(ThemeContext);
-  const buttonVariants = useButtonVariants();
-  const { variant = "default", size = "md" } = props;
-  const variantStyle = buttonVariants[variant];
-  const sizeStyles = {
-    sm: {
-      paddingVertical: spacing.p_sm.padding,
-      paddingHorizontal: spacing.p_md.padding,
-    },
-    md: {
-      paddingVertical: spacing.p_md.padding,
-      paddingHorizontal: spacing.p_lg.padding,
-    },
-    lg: {
-      paddingVertical: spacing.p_lg.padding,
-      paddingHorizontal: spacing.p_xl.padding,
-    },
-    xl: {
-      paddingVertical: spacing.p_xl.padding,
-      paddingHorizontal: spacing.p_xl.padding * 1.5,
-    },
-  };
-
-  const sizeStyle = sizeStyles[size];
-
-  const combinedStyle = StyleSheet.flatten([variantStyle, sizeStyle]);
+export function Button({
+  children,
+  onPress,
+  icon,
+  iconLeft,
+  iconRight,
+  style,
+  variant = "default",
+  size = "md",
+  route,
+  className,
+  ...props
+}: ButtonProps) {
+  const router = useRouter();
 
   return (
-    <TouchableOpacity style={combinedStyle} {...props}>
-      <Text weight="semibold">{label}</Text>
-    </TouchableOpacity>
+    <StyledPressableScale
+      className={twMerge(buttonVariants({ color: variant, size }), className)}
+      style={style}
+      {...props}
+      onPress={() => {
+        if (onPress) onPress();
+        if (route) router.push(route.href, route.options);
+      }}
+    >
+      {iconLeft && (
+        <StyledHugeiconsIcon
+          colorClassName={buttonTextVariants({ color: variant, size })}
+          icon={iconLeft}
+          sizeClassName="size-6"
+        />
+      )}
+      {icon && children === undefined && (
+        <StyledHugeiconsIcon
+          colorClassName={buttonTextVariants({ color: variant, size })}
+          icon={icon}
+          sizeClassName="size-6"
+        />
+      )}
+
+      {
+        <Text
+          className={
+            buttonTextVariants({ color: variant, size }) +
+            (iconLeft ? " ml-3" : "") +
+            (iconRight ? " mr-3" : "")
+          }
+        >
+          {children}
+        </Text>
+      }
+      {iconRight && (
+        <StyledHugeiconsIcon
+          colorClassName={buttonTextVariants({ color: variant, size })}
+          icon={iconRight}
+          sizeClassName="size-6"
+        />
+      )}
+    </StyledPressableScale>
   );
 }

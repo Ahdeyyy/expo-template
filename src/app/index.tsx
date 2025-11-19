@@ -1,51 +1,62 @@
-import { useContext } from "react";
+import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
-import { ThemeContext } from "../theme";
-import { Link } from "expo-router";
+
+import { PaypalIcon, ViewIcon, ViewOffIcon } from "@hugeicons/core-free-icons";
+import { drizzle } from "drizzle-orm/expo-sqlite";
+import * as SQLite from "expo-sqlite";
+import { Uniwind } from "uniwind";
+import { Button } from "../components/ui/Button";
+import { CheckboxInput, PasswordInput, Select } from "../components/ui/Input";
+import { ScreenView } from "../components/ui/ScreenView";
+
+const expo = SQLite.openDatabaseSync("db.db");
+
+const db = drizzle(expo);
 
 function ThemeSwitcher() {
-  const { theme, themeColors, toggleTheme } = useContext(ThemeContext)!;
+  type ThemeType = "light" | "dark" | "amoled";
+  const themes = ["light", "dark", "amoled"] as const;
+  const [theme, setTheme] = useState<ThemeType>(Uniwind.currentTheme);
+  function toggleTheme() {
+    const currentIndex = themes.indexOf(theme);
+    const nextIndex = (currentIndex + 1) % themes.length;
+    Uniwind.setTheme(themes[nextIndex]);
+    setTheme(themes[nextIndex]);
+  }
 
   return (
     <Pressable
       onPress={toggleTheme}
-      style={{
-        marginTop: 20,
-        padding: 10,
-        backgroundColor: themeColors.accent,
-        borderRadius: 5,
-      }}
+      className="px-5 py-3 rounded-lg bg-primary mt-4"
     >
-      <Text style={{ color: themeColors.text }}>
-        Switch to {theme === "light" ? "Dark" : "Light"} Theme
-      </Text>
+      <Text className="text-white font-semibold">Current Theme {theme}</Text>
     </Pressable>
   );
 }
 
 export default function Index() {
-  const { themeColors } = useContext(ThemeContext)!;
-  return (
-    <View
-      style={{
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center",
-        backgroundColor: themeColors.background,
-      }}
-    >
-      <Text
-        style={{
-          color: themeColors.text,
-        }}
-      >
-        Edit app/index.tsx to edit this screen.
-      </Text>
+  // const { success, error } = useMigrations(db, migrations);
+  // const [items, setItems] = useState<(typeof usersTable.$inferSelect)[] | null>(
+  //   null,
+  // );
+  const items = [
+    { label: "banana", value: "banana" },
+    { label: "apple", value: "apple" },
+  ];
 
-      <Link href="/route" style={{ marginTop: 20 }}>
-        <Text style={{ color: themeColors.accent }}>Go to Route</Text>
-      </Link>
-      <ThemeSwitcher />
-    </View>
+  return (
+    <ScreenView>
+      <View className="flex-1 justify-center items-center gap-4">
+        <Button iconRight={ViewOffIcon} iconLeft={ViewIcon} size="md">
+          Press Me
+        </Button>
+        <Button variant="ghost" icon={PaypalIcon} size="icon" />
+
+        <PasswordInput label="Password" placeholder="Enter your password" />
+        <Select items={items} />
+        <CheckboxInput label="I agree to the terms and conditions" />
+        <ThemeSwitcher />
+      </View>
+    </ScreenView>
   );
 }

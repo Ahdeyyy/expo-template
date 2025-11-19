@@ -8,8 +8,9 @@ import * as Network from "expo-network";
 import { Stack } from "expo-router";
 import { useEffect } from "react";
 import { AppState, AppStateStatus, Platform } from "react-native";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { KeyboardProvider } from "react-native-keyboard-controller";
-import { ThemeProvider } from "../theme";
+import "../global.css";
 
 const queryClient = new QueryClient();
 
@@ -32,14 +33,12 @@ export default function RootLayout() {
     return () => subscription.remove();
   }, []);
   return (
-
-    <ThemeProvider>
-      <QueryClientProvider client={queryClient}>
-        <KeyboardProvider>
+    <QueryClientProvider client={queryClient}>
+      <KeyboardProvider>
+        <GestureHandlerRootView>
           <Stack screenOptions={{ headerShown: false }} />
-        </KeyboardProvider>
-
-      </QueryClientProvider>
-    </ThemeProvider>
+        </GestureHandlerRootView>
+      </KeyboardProvider>
+    </QueryClientProvider>
   );
 }

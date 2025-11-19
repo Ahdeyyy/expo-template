@@ -1,10 +1,8 @@
-import { ThemeContext } from "../theme";
-import { useContext, useEffect } from "react";
-import { View, Text } from "react-native";
+
+import { useEffect } from "react";
+import { Text, View } from "react-native";
 
 export default function Route() {
-  const { themeColors } = useContext(ThemeContext)!;
-  // sleep for 2 seconds to simulate a loading state
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -19,12 +17,12 @@ export default function Route() {
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor: themeColors.background,
+        backgroundColor: "#f0f0f0",
       }}
     >
       <Text
         style={{
-          color: themeColors.text,
+          color: "#000000",
         }}
       >
         This is the route.tsx file.

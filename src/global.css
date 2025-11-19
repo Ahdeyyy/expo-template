@@ -1,0 +1,65 @@
+@import "tailwindcss";
+@import "uniwind";
+@layer theme {
+  :root {
+    /* Dark theme variables */
+    @variant dark {
+      --color-background: hsl(95, 12%, 16%); /* almost black */
+      --color-background-muted: hsl(95, 16%, 22%); /* slight lift */
+      --color-surface: hsl(95, 8%, 24%); /* card surface */
+      --color-foreground: hsl(95, 8%, 92%); /* near-white */
+      --color-foreground-muted: hsl(95, 8%, 75%);
+      /* Primary / Accent */
+      --color-primary: hsl(
+        275,
+        50%,
+        72%
+      ); /* boosted lightness for visibility */
+      --color-primary-active: hsl(275, 50%, 78%);
+      --color-primary-muted: hsl(275, 20%, 40%);
+      /* States */
+      --color-success: hsl(150, 45%, 78%);
+      --color-warning: hsl(80, 40%, 82%);
+      --color-error: hsl(25, 62%, 70%);
+      /* Borders / Lines */
+      --color-border: hsl(95, 4%, 30%);
+    }
+    /* Light theme variables */
+    @variant light {
+      --color-background: hsl(95, 6%, 98%); /* soft white */
+      --color-background-muted: hsl(95, 8%, 94%); /* slight contrast */
+      --color-surface: hsl(0, 0%, 100%); /* pure white card */
+      --color-foreground: hsl(95, 16%, 27%); /* dark neutral grey */
+      --color-foreground-muted: hsl(95, 8%, 50%); /* softer grey */
+      /* Primary / Accent */
+      --color-primary: hsl(275, 45%, 70%); /* bright violet/blue */
+      --color-primary-active: hsl(275, 45%, 65%);
+      --color-primary-muted: hsl(275, 10%, 92%);
+      /* States */
+      --color-success: hsl(150, 42%, 75%); /* fresh green */
+      --color-warning: hsl(80, 37%, 85%); /* soft amber */
+      --color-error: hsl(25, 57%, 60%); /* vibrant red */
+      /* Borders / Lines */
+      --color-border: hsl(95, 4%, 85%);
+    }
+    /* Premium theme variables */
+    @variant amoled {
+      /* Base */
+      --color-background: hsl(0, 0%, 0%); /* pure black */
+      --color-background-muted: hsl(95, 4%, 12%); /* deep muted grey */
+      --color-surface: hsl(95, 8%, 14%); /* raised surface */
+      --color-foreground: hsl(95, 8%, 98%); /* nearly pure white */
+      --color-foreground-muted: hsl(95, 8%, 75%);
+      /* Primary / Accent (neon blue-violet) */
+      --color-primary: hsl(275, 55%, 75%); /* bright violet/blue */
+      --color-primary-active: hsl(275, 55%, 82%);
+      --color-primary-muted: hsl(275, 25%, 40%);
+      /* States */
+      --color-success: hsl(150, 50%, 80%);
+      --color-warning: hsl(80, 45%, 85%);
+      --color-error: hsl(25, 70%, 70%);
+      /* Borders / Lines */
+      --color-border: hsl(95, 4%, 22%);
+    }
+  }
+}
