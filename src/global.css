@@ -1,65 +1,87 @@
 @import "tailwindcss";
 @import "uniwind";
+
+/* Blue themed palette (replacing previous purple hues)
+   Strategy:
+   - Dark: Navy / steel blues with high-contrast cool foreground
+   - Light: Soft neutral-leaning blues for backgrounds; saturated blues for interactive elements
+   - AMOLED: Near-black blues preserving accessibility and brand consistency
+   - Accent: Cyan/teal leaning blue to differentiate from primary
+   - Destructive kept in red for semantic clarity
+*/
+
 @layer theme {
-  :root {
-    /* Dark theme variables */
-    @variant dark {
-      --color-background: hsl(95, 12%, 16%); /* almost black */
-      --color-background-muted: hsl(95, 16%, 22%); /* slight lift */
-      --color-surface: hsl(95, 8%, 24%); /* card surface */
-      --color-foreground: hsl(95, 8%, 92%); /* near-white */
-      --color-foreground-muted: hsl(95, 8%, 75%);
-      /* Primary / Accent */
-      --color-primary: hsl(
-        275,
-        50%,
-        72%
-      ); /* boosted lightness for visibility */
-      --color-primary-active: hsl(275, 50%, 78%);
-      --color-primary-muted: hsl(275, 20%, 40%);
-      /* States */
-      --color-success: hsl(150, 45%, 78%);
-      --color-warning: hsl(80, 40%, 82%);
-      --color-error: hsl(25, 62%, 70%);
-      /* Borders / Lines */
-      --color-border: hsl(95, 4%, 30%);
+    :root {
+        /* Dark theme variables (Blue) */
+        @variant dark {
+            --color-background: hsl(220 22% 11%);
+            --color-foreground: hsl(215 35% 92%);
+            --color-card: hsl(220 22% 15%);
+            --color-card-foreground: hsl(215 35% 92%);
+            --color-popover: hsl(220 22% 15%);
+            --color-popover-foreground: hsl(215 35% 92%);
+            --color-primary: hsl(210 85% 60%);
+            --color-primary-foreground: hsl(220 22% 11%);
+            --color-secondary: hsl(218 25% 40%);
+            --color-secondary-foreground: hsl(215 35% 92%);
+            --color-muted: hsl(220 20% 18%);
+            --color-muted-foreground: hsl(215 15% 65%);
+            --color-accent: hsl(200 70% 55%);
+            --color-accent-foreground: hsl(210 30% 95%);
+            --color-destructive: hsl(0 70% 60%);
+            --color-destructive-foreground: hsl(220 22% 11%);
+            --color-border: hsl(220 20% 23%);
+            --color-input: hsl(220 22% 20%);
+            --color-ring: hsl(210 85% 60%);
+        }
+
+        /* Light theme variables (Blue) */
+        @variant light {
+            --color-background: hsl(215 100% 99%);
+            --color-foreground: hsl(220 35% 20%);
+            --color-card: hsl(0 0% 100%);
+            --color-card-foreground: hsl(220 35% 20%);
+            --color-popover: hsl(0 0% 100%);
+            --color-popover-foreground: hsl(220 35% 20%);
+            --color-primary: hsl(210 90% 50%);
+            --color-primary-foreground: hsl(0 0% 100%);
+            --color-secondary: hsl(210 40% 92%);
+            --color-secondary-foreground: hsl(220 35% 20%);
+            --color-muted: hsl(210 30% 90%);
+            --color-muted-foreground: hsl(220 20% 45%);
+            --color-accent: hsl(200 85% 48%);
+            --color-accent-foreground: hsl(0 0% 100%);
+            --color-destructive: hsl(0 70% 55%);
+            --color-destructive-foreground: hsl(0 0% 100%);
+            --color-border: hsl(210 25% 82%);
+            --color-input: hsl(210 25% 94%);
+            --color-ring: hsl(210 90% 50%);
+        }
+
+        /* AMOLED theme variables (Blue) */
+        @variant amoled {
+            /* Base */
+            --color-background: hsl(220 28% 4%);
+            --color-foreground: hsl(215 35% 92%);
+            --color-card: hsl(220 25% 7%);
+            --color-card-foreground: hsl(215 35% 92%);
+            --color-popover: hsl(220 25% 7%);
+            --color-popover-foreground: hsl(215 35% 92%);
+            /* Accent Colors */
+            --color-primary: hsl(210 85% 60%);
+            --color-primary-foreground: hsl(220 28% 4%);
+            --color-secondary: hsl(220 25% 38%);
+            --color-secondary-foreground: hsl(215 35% 92%);
+            --color-muted: hsl(220 20% 14%);
+            --color-muted-foreground: hsl(215 15% 63%);
+            --color-accent: hsl(199 75% 52%);
+            --color-accent-foreground: hsl(210 30% 95%);
+            --color-destructive: hsl(0 68% 60%);
+            --color-destructive-foreground: hsl(220 28% 4%);
+            /* Borders and Inputs */
+            --color-border: hsl(220 22% 12%);
+            --color-input: hsl(220 22% 10%);
+            --color-ring: hsl(210 85% 60%);
+        }
     }
-    /* Light theme variables */
-    @variant light {
-      --color-background: hsl(95, 6%, 98%); /* soft white */
-      --color-background-muted: hsl(95, 8%, 94%); /* slight contrast */
-      --color-surface: hsl(0, 0%, 100%); /* pure white card */
-      --color-foreground: hsl(95, 16%, 27%); /* dark neutral grey */
-      --color-foreground-muted: hsl(95, 8%, 50%); /* softer grey */
-      /* Primary / Accent */
-      --color-primary: hsl(275, 45%, 70%); /* bright violet/blue */
-      --color-primary-active: hsl(275, 45%, 65%);
-      --color-primary-muted: hsl(275, 10%, 92%);
-      /* States */
-      --color-success: hsl(150, 42%, 75%); /* fresh green */
-      --color-warning: hsl(80, 37%, 85%); /* soft amber */
-      --color-error: hsl(25, 57%, 60%); /* vibrant red */
-      /* Borders / Lines */
-      --color-border: hsl(95, 4%, 85%);
-    }
-    /* Premium theme variables */
-    @variant amoled {
-      /* Base */
-      --color-background: hsl(0, 0%, 0%); /* pure black */
-      --color-background-muted: hsl(95, 4%, 12%); /* deep muted grey */
-      --color-surface: hsl(95, 8%, 14%); /* raised surface */
-      --color-foreground: hsl(95, 8%, 98%); /* nearly pure white */
-      --color-foreground-muted: hsl(95, 8%, 75%);
-      /* Primary / Accent (neon blue-violet) */
-      --color-primary: hsl(275, 55%, 75%); /* bright violet/blue */
-      --color-primary-active: hsl(275, 55%, 82%);
-      --color-primary-muted: hsl(275, 25%, 40%);
-      /* States */
-      --color-success: hsl(150, 50%, 80%);
-      --color-warning: hsl(80, 45%, 85%);
-      --color-error: hsl(25, 70%, 70%);
-      /* Borders / Lines */
-      --color-border: hsl(95, 4%, 22%);
-    }
-  }
 }

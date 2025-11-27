@@ -30,7 +30,7 @@ export const buttonVariants = tv({
       default: "bg-primary text-white",
       secondary: "bg-gray-500 text-white",
       danger: "bg-red-500 text-white",
-      ghost: "bg-background-muted/40 shadow-lg",
+      ghost: "bg-background-muted/40 shadow-xs active:bg-background-muted",
       outline: "border border-primary",
     },
     size: {

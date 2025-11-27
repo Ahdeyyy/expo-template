@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
 
-import { PaypalIcon, ViewIcon, ViewOffIcon } from "@hugeicons/core-free-icons";
+import { MailIcon, PaypalIcon, ViewOffIcon } from "@hugeicons/core-free-icons";
 import { drizzle } from "drizzle-orm/expo-sqlite";
 import * as SQLite from "expo-sqlite";
 import { Uniwind } from "uniwind";
 import { Button } from "../components/ui/Button";
-import { CheckboxInput, PasswordInput, Select } from "../components/ui/Input";
+import { CheckboxInput, Input, PasswordInput, Select } from "../components/ui/Input";
 import { ScreenView } from "../components/ui/ScreenView";
 
 const expo = SQLite.openDatabaseSync("db.db");
@@ -42,21 +42,32 @@ export default function Index() {
   const items = [
     { label: "banana", value: "banana" },
     { label: "apple", value: "apple" },
+    { label: "pineapple", value: "pineapple" },
+    { label: "orange", value: "orange" },
+    { label: "grape", value: "grape" },
   ];
 
   return (
     <ScreenView>
-      <View className="flex-1 justify-center items-center gap-4">
-        <Button iconRight={ViewOffIcon} iconLeft={ViewIcon} size="md">
-          Press Me
-        </Button>
-        <Button variant="ghost" icon={PaypalIcon} size="icon" />
+      <ScrollView>
 
-        <PasswordInput label="Password" placeholder="Enter your password" />
-        <Select items={items} />
-        <CheckboxInput label="I agree to the terms and conditions" />
-        <ThemeSwitcher />
-      </View>
+        <View className="flex-1 justify-center items-center gap-4">
+          <Button iconRight={ViewOffIcon} size="md">
+            Press Me
+          </Button>
+          <Button variant="ghost" icon={PaypalIcon} size="icon" />
+
+          <Input
+            label="Email"
+            iconRight={MailIcon}
+            placeholder="Enter your email"
+          />
+          <PasswordInput label="Password" placeholder="Enter your password" />
+          <Select placeholder="select fruit" items={items} />
+          <CheckboxInput label="I agree to the terms and conditions" />
+          <ThemeSwitcher />
+        </View>
+      </ScrollView>
     </ScreenView>
   );
 }
